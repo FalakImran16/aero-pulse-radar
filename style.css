@@ -1,0 +1,71 @@
+/* Custom Radar Animations & Dark Theme Enhancements */
+
+@keyframes radarPing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.radar-ping {
+  animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Custom Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060B14;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2D4A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
+
+/* Leaflet Dark Theme Overrides */
+.leaflet-container {
+  background-color: #060B14 !important;
+  font-family: 'JetBrains Mono', monospace !important;
+}
+
+/* Sleek Dark Radar Filter for OpenStreetMap Tiles (No API Key Watermark) */
+.leaflet-tile-pane {
+  filter: invert(100%) hue-rotate(180deg) brightness(85%) contrast(115%) saturate(130%);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #0D1525 !important;
+  color: #e2e8f0 !important;
+  border: 1px solid #1E2D4A;
+}
+
+.aircraft-marker {
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 0 4px rgba(0, 240, 255, 0.5));
+}
+
+.spin-fast {
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
